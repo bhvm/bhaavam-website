@@ -7,6 +7,8 @@ import { instagramProfile } from "@/content/social";
 
 export const siteConfig = {
   name: "Bhaavam Foundation",
+  /** Live site address, used for share links and the sitemap */
+  url: "https://www.bhaavam.org",
   /** Aligns with messaging on @bhaavam_foundation */
   tagline: "Awareness, connection, and compassionate support",
   description:

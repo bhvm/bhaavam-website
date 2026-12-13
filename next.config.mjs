@@ -1,3 +1,8 @@
+import { syncBlogAssets } from "./scripts/sync-blog-assets.mjs";
+
+// Make images in content/blog/<slug>/ available at /blog/<slug>/<file>
+syncBlogAssets();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
