@@ -15,24 +15,9 @@ export function PostsArchive({ posts }: { posts: PostSummary[] }) {
   return (
     <section
       id="all-posts"
-      className="scroll-mt-24 border-t border-blush-100 py-16 sm:py-20"
-      aria-labelledby="archive-heading"
+      className="scroll-mt-24 pb-16 sm:pb-20"
+      aria-label="All news and blogs"
     >
-      <FadeIn>
-        <div>
-          <h2
-            id="archive-heading"
-            className="font-display text-3xl font-semibold text-ink sm:text-4xl"
-          >
-            All news & blogs
-          </h2>
-          <p className="mt-3 max-w-2xl text-ink-muted">
-            Browse Bhaavam&apos;s growing library of updates, blog posts, awareness
-            stories, and educational resources.
-          </p>
-        </div>
-      </FadeIn>
-
       <div className="relative mt-10">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, index) => (
