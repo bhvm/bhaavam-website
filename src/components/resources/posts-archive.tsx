@@ -55,6 +55,7 @@ export function PostsArchive({ posts }: { posts: PostSummary[] }) {
                         <time dateTime={post.date} className="flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5" aria-hidden />
                           {new Date(post.date).toLocaleDateString("en-IN", {
+                            day: "numeric",
                             month: "short",
                             year: "numeric",
                           })}
