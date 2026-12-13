@@ -28,10 +28,7 @@ export default function AboutPage() {
       </h1>
 
       <section className="mt-10 rounded-3xl border border-blush-100 bg-white p-8 shadow-sm">
-        <h2 className="font-display text-2xl font-semibold text-ink">
-          About Us
-        </h2>
-        <p className="mt-4 text-lg leading-relaxed text-ink-muted">
+        <p className="text-lg leading-relaxed text-ink-muted">
           {aboutOverview.intro}
         </p>
         <p className="mt-4 text-lg leading-relaxed text-ink-muted">
