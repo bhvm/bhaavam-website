@@ -65,14 +65,7 @@ export default async function PostPage({ params }: Props) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Link
-          href="/news-and-blogs"
-          className="text-sm text-blush-700 hover:underline"
-        >
-          ← All news & blogs
-        </Link>
-
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex rounded-full bg-blush-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blush-800">
             {post.category === "Blog" ? "Blog Article" : post.category}
           </span>
