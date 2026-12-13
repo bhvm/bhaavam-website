@@ -5,14 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { CAROUSEL_MAX, carouselPosts } from "@/content/resources";
+import type { PostSummary } from "@/lib/blog";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion/fade-in";
 import { cn } from "@/lib/utils";
 
-const visiblePosts = carouselPosts.slice(0, CAROUSEL_MAX);
-
-export function PostsCarousel() {
+export function PostsCarousel({ posts: visiblePosts }: { posts: PostSummary[] }) {
   const [index, setIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
   const count = visiblePosts.length;
@@ -56,7 +54,7 @@ export function PostsCarousel() {
           <div className="overflow-hidden rounded-2xl border border-blush-100 bg-white shadow-lg shadow-blush-100/40">
             <AnimatePresence mode="wait" initial={false}>
               <motion.article
-                key={post.id}
+                key={post.slug}
                 initial={
                   prefersReducedMotion ? false : { opacity: 0, x: 24 }
                 }
@@ -69,7 +67,7 @@ export function PostsCarousel() {
               >
                 <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[320px]">
                   <Image
-                    src={post.image}
+                    src={post.cover}
                     alt=""
                     fill
                     className="object-cover"
@@ -89,7 +87,7 @@ export function PostsCarousel() {
                     {post.title}
                   </h3>
                   <p className="mt-3 text-base leading-relaxed text-ink-muted">
-                    {post.description}
+                    {post.excerpt}
                   </p>
                   <time
                     dateTime={post.date}
@@ -102,7 +100,7 @@ export function PostsCarousel() {
                     })}
                   </time>
                   <Button asChild variant="ghost" className="mt-6 w-fit px-0 text-blush-700 hover:bg-transparent hover:text-blush-600">
-                    <Link href="/news-and-blogs#all-posts">
+                    <Link href={`/news-and-blogs/${post.slug}`}>
                       Read more
                       <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
@@ -140,7 +138,7 @@ export function PostsCarousel() {
           >
             {visiblePosts.map((p, i) => (
               <button
-                key={p.id}
+                key={p.slug}
                 type="button"
                 role="tab"
                 aria-selected={i === index}

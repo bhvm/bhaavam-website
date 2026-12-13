@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PostsArchive } from "@/components/resources/posts-archive";
+import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "News & Blogs",
@@ -20,7 +21,7 @@ export default function NewsAndBlogsPage() {
           resources from Bhaavam Foundation.
         </p>
 
-        <PostsArchive />
+        <PostsArchive posts={getAllPosts()} />
       </div>
 
       <p className="mx-auto max-w-7xl px-4 pb-12 text-center sm:px-6">
