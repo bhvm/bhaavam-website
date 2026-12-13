@@ -14,23 +14,16 @@ export const visionContent = {
 export interface FounderProfile {
   name: string;
   title: string;
-  bio: string;
-  image: string;
+  /** Optional short biography. Leave out until it is ready. */
+  bio?: string;
+  /** Optional photo path, e.g. "/images/team/ashwin-dev.jpg". Initials show when it is missing. */
+  image?: string;
 }
 
 export const founders: FounderProfile[] = [
-  {
-    name: "Founder Profile One",
-    title: "Founding Team",
-    bio:
-      "This space is ready for the founder's story, leadership background, and the lived motivation behind Bhaavam's work. Replace this text and image with the real profile when available.",
-    image: "/images/team/founder-placeholder-1.svg",
-  },
-  {
-    name: "Founder Profile Two",
-    title: "Founding Team",
-    bio:
-      "Use this card for a co-founder or early team member. The layout is built to scale cleanly as you add more people, bios, and photos later.",
-    image: "/images/team/founder-placeholder-2.svg",
-  },
+  { name: "Mevit Mathew", title: "Founder" },
+  { name: "Nivedita V", title: "Founder" },
+  { name: "Ashwin Dev", title: "Founder" },
+  { name: "Gowrishankar Manu", title: "Founder" },
+  { name: "Manu Moncy", title: "Founder" },
 ];

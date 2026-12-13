@@ -11,6 +11,15 @@ export const metadata: Metadata = {
     "Learn about Bhaavam Foundation, our vision, and the people building it.",
 };
 
+function getInitials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
 export default function AboutPage() {
   return (
     <main id="main-content" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
@@ -44,40 +53,47 @@ export default function AboutPage() {
           Founders
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-muted">
-          This section is structured to grow with the team. Replace the sample
-          profiles with founder names, roles, photos, and biographies as they
-          become available.
+          The people who started Bhaavam and continue to shape its work.
         </p>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {founders.map((founder) => (
-            <article
+            <li
               key={founder.name}
-              className="overflow-hidden rounded-3xl border border-blush-100 bg-white shadow-sm"
+              className="flex flex-col items-center rounded-3xl border border-blush-100 bg-white p-6 text-center shadow-sm"
             >
-              <div className="relative aspect-[4/3] bg-blush-50">
-                <Image
-                  src={founder.image}
-                  alt={founder.name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
+              <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full bg-blush-50 ring-2 ring-blush-100">
+                {founder.image ? (
+                  <Image
+                    src={founder.image}
+                    alt={founder.name}
+                    fill
+                    className="object-cover"
+                    sizes="112px"
+                  />
+                ) : (
+                  <span
+                    aria-hidden
+                    className="font-display text-3xl font-semibold text-blush-700"
+                  >
+                    {getInitials(founder.name)}
+                  </span>
+                )}
               </div>
-              <div className="p-6">
-                <h3 className="font-display text-2xl font-semibold text-ink">
-                  {founder.name}
-                </h3>
-                <p className="mt-1 text-sm font-medium uppercase tracking-wide text-blush-700">
-                  {founder.title}
-                </p>
+              <h3 className="mt-5 font-display text-xl font-semibold text-ink">
+                {founder.name}
+              </h3>
+              <p className="mt-1 text-sm font-medium uppercase tracking-wide text-blush-700">
+                {founder.title}
+              </p>
+              {founder.bio && (
                 <p className="mt-4 text-base leading-relaxed text-ink-muted">
                   {founder.bio}
                 </p>
-              </div>
-            </article>
+              )}
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <div className="mt-10 flex flex-wrap gap-4">
