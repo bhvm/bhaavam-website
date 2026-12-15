@@ -12,7 +12,7 @@ export const siteConfig = {
   /** Aligns with messaging on @bhaavam_foundation */
   tagline: "Awareness, connection, and compassionate support",
   description:
-    "Bhaavam Foundation (भावम्) advances mental health awareness through education, community conversation, and stigma reduction. We share resources, stories, and pathways to support.",
+    "Bhaavam Foundation advances mental health awareness through education, community conversation, and stigma reduction. We share resources, stories, and pathways to support.",
   /** “Bhaav” - emotion, feeling; “-am” - a sense of belonging */
   nameMeaning:
     "Rooted in the idea that emotions (bhaav) deserve space, understanding, and care.",
