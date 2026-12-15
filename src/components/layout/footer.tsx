@@ -29,16 +29,6 @@ export function Footer() {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-muted">
               {siteConfig.description}
             </p>
-            <a
-              href={siteConfig.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-blush-600 hover:text-blush-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-400 rounded-md"
-              aria-label={`Follow us on Instagram ${siteConfig.instagramHandle}`}
-            >
-              <Instagram className="h-4 w-4" aria-hidden />
-              {siteConfig.instagramHandle}
-            </a>
           </div>
 
           <div>
@@ -70,20 +60,16 @@ export function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-ink-muted hover:text-blush-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-400 rounded"
+                    aria-label={`Follow us on ${link.platform} ${link.handle}`}
+                    className="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-blush-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-400 rounded"
                   >
+                    {link.platform === "Instagram" && (
+                      <Instagram className="h-4 w-4" aria-hidden />
+                    )}
                     {link.handle}
                   </a>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/follow-us"
-                  className="text-sm text-ink-muted hover:text-blush-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-400 rounded"
-                >
-                  Explore all channels
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
