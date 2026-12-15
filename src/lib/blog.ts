@@ -13,11 +13,13 @@ const FALLBACK_COVER = "/images/brand/icon.jpeg";
 export interface PostSummary {
   slug: string;
   title: string;
-  /** ISO date, YYYY-MM-DD */
+  /** ISO date, YYYY-MM-DD, or "" when the post has no date */
   date: string;
   category: string;
-  /** Public URL of the cover image */
+  /** Public URL of the cover image (the Bhaavam logo when the post has none) */
   cover: string;
+  /** False when the post has no cover of its own and shows the logo instead */
+  hasCover: boolean;
   excerpt: string;
 }
 
@@ -48,6 +50,7 @@ function readPostFile(slug: string) {
     date: toIsoDate(data.date),
     category: String(data.category ?? "Blog"),
     cover: data.cover ? assetUrl(slug, String(data.cover)) : FALLBACK_COVER,
+    hasCover: Boolean(data.cover),
     excerpt: String(data.excerpt ?? ""),
   };
   return { summary, content, draft: data.draft === true };
@@ -60,7 +63,7 @@ function listSlugs(): string[] {
     .filter((name) => fs.existsSync(path.join(BLOG_DIR, name, "index.md")));
 }
 
-/** All published posts, newest first */
+/** All published posts, newest first. Posts without a date come last, by title. */
 export function getAllPosts(): PostSummary[] {
   return listSlugs()
     .map(readPostFile)

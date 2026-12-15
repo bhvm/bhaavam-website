@@ -70,14 +70,16 @@ export function PostsCarousel({ posts: visiblePosts }: { posts: PostSummary[] })
                     src={post.cover}
                     alt=""
                     fill
-                    className="object-cover"
+                    className={post.hasCover ? "object-cover" : "object-contain p-10"}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     priority={index === 0}
                   />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-blush-900/30 to-transparent md:bg-gradient-to-r"
-                    aria-hidden
-                  />
+                  {post.hasCover && (
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-blush-900/30 to-transparent md:bg-gradient-to-r"
+                      aria-hidden
+                    />
+                  )}
                 </div>
                 <div className="flex flex-col justify-center p-8 sm:p-10">
                   <span className="inline-flex w-fit rounded-full bg-blush-50 px-3 py-1 text-xs font-medium text-blush-700">
@@ -89,16 +91,18 @@ export function PostsCarousel({ posts: visiblePosts }: { posts: PostSummary[] })
                   <p className="mt-3 text-base leading-relaxed text-ink-muted">
                     {post.excerpt}
                   </p>
-                  <time
-                    dateTime={post.date}
-                    className="mt-4 text-sm text-ink-light"
-                  >
-                    {new Date(post.date).toLocaleDateString("en-IN", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    })}
-                  </time>
+                  {post.date && (
+                    <time
+                      dateTime={post.date}
+                      className="mt-4 text-sm text-ink-light"
+                    >
+                      {new Date(post.date).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}
+                    </time>
+                  )}
                   <Button asChild variant="ghost" className="mt-6 w-fit px-0 text-blush-700 hover:bg-transparent hover:text-blush-600">
                     <Link href={`/news-and-blogs/${post.slug}`}>
                       Read more

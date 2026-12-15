@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'The Courage to Speak: Overcoming Stigma'
 date: '2026-04-15'
 category: Blog

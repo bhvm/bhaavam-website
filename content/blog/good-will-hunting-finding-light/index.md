@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Good Will Hunting - Finding Light
 date: '2025-04-03'
 category: Review
