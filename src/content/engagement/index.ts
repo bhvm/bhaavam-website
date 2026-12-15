@@ -7,6 +7,61 @@ export const supportContent = {
   emailSubject: "Bhaavam support request",
 };
 
+/**
+ * Government-run helplines shown on the Get Support page.
+ * Check every number against the official source before changing it.
+ */
+export const helplinesContent = {
+  emergency: {
+    before: "If you or someone else is in immediate danger, call ",
+    number: { label: "112", tel: "112" },
+    after: " (national emergency number).",
+  },
+  title: "Free, government-run helplines",
+  intro: "These helplines are free, confidential and open 24x7.",
+  helplines: [
+    {
+      id: "tele-manas",
+      name: "Tele-MANAS",
+      provider:
+        "National Tele Mental Health Programme, Ministry of Health & Family Welfare, Government of India",
+      description:
+        "Talk to a trained mental health counsellor in your language, including Malayalam. Available across India.",
+      numbers: [
+        { label: "14416", tel: "14416" },
+        { label: "1-800-891-4416", tel: "18008914416" },
+      ],
+      link: {
+        label: "Visit Tele-MANAS",
+        href: "https://telemanas.mohfw.gov.in/",
+      },
+    },
+    {
+      id: "disha",
+      name: "DISHA – Kerala Health Helpline",
+      provider:
+        "Department of Health, Government of Kerala & National Health Mission",
+      description:
+        "Doctors and social workers offer confidential support for stress, anxiety, depression, trauma and general health questions. For Kerala and Lakshadweep.",
+      numbers: [
+        { label: "1056", tel: "1056" },
+        { label: "0471 2552056 (landline)", tel: "04712552056" },
+      ],
+      link: {
+        label: "Visit DISHA",
+        href: "https://health.kerala.gov.in/Disha",
+      },
+    },
+  ],
+  otherTitle: "Other national helplines",
+  otherHelplines: [
+    { name: "Child Helpline", label: "1098", tel: "1098" },
+    { name: "Women Helpline", label: "181", tel: "181" },
+    { name: "Elderline (senior citizens, 8am–8pm)", label: "14567", tel: "14567" },
+  ],
+  note: "Bhaavam is not affiliated with these services. Numbers verified from official government sources in December 2026.",
+};
+
 export const donateContent = {
   title: "Donate",
   intro:
