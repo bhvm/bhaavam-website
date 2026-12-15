@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'Healing Takes Time: Embracing the Slow Process'
 date: '2026-05-20'
 category: Blog

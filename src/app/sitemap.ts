@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const posts = getAllPosts().map((post) => ({
     url: new URL(`/news-and-blogs/${post.slug}`, siteConfig.url).toString(),
-    lastModified: post.date,
+    lastModified: post.date || undefined,
   }));
   return [...pages, ...posts];
 }

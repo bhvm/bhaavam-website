@@ -97,6 +97,8 @@ post's web address, so `content/blog/world-mental-health-day/` is published at
 
    - `date` is the publish date (YYYY-MM-DD). Posts are listed newest first,
      and the 5 newest also appear in the homepage carousel.
+     If you leave it out, no date is shown and the post is listed last.
+   - `cover` can be left out too. The card then shows the Bhaavam logo.
    - `category` is the label on the card, usually `News`, `Blog`, or `Review`.
    - To link to a photo in the folder, write just its file name, as in the
      last line above.

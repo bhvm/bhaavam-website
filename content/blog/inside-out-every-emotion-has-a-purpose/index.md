@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'Inside Out: Every Emotion Has a Purpose'
 date: '2025-04-17'
 category: Review

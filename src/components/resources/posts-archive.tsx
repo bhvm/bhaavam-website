@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Calendar } from "lucide-react";
 import type { PostSummary } from "@/lib/blog";
 import { FadeIn } from "@/components/motion/fade-in";
+import { cn } from "@/lib/utils";
 import {
   Card,
   CardContent,
@@ -28,12 +29,15 @@ export function PostsArchive({ posts }: { posts: PostSummary[] }) {
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-400"
                 >
                   <Card className="flex h-full flex-col overflow-hidden border border-blush-100/80 bg-white transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-blush-100/40">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-blush-50">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
                       <Image
                         src={post.cover}
                         alt=""
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className={cn(
+                          "transition-transform duration-500 group-hover:scale-105",
+                          post.hasCover ? "object-cover" : "object-contain p-8"
+                        )}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                     </div>
@@ -52,15 +56,17 @@ export function PostsArchive({ posts }: { posts: PostSummary[] }) {
                         {post.excerpt}
                       </CardDescription>
                       <div className="mt-4 flex items-center justify-between border-t border-cream-200 pt-3 text-xs text-ink-light">
-                        <time dateTime={post.date} className="flex items-center gap-1">
-                          <Calendar className="h-3.5 w-3.5" aria-hidden />
-                          {new Date(post.date).toLocaleDateString("en-IN", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          })}
-                        </time>
-                        <span className="font-semibold text-blush-600 group-hover:underline">
+                        {post.date && (
+                          <time dateTime={post.date} className="flex items-center gap-1">
+                            <Calendar className="h-3.5 w-3.5" aria-hidden />
+                            {new Date(post.date).toLocaleDateString("en-IN", {
+                              day: "numeric",
+                              month: "short",
+                              year: "numeric",
+                            })}
+                          </time>
+                        )}
+                        <span className="ml-auto font-semibold text-blush-600 group-hover:underline">
                           Read {post.category === "Blog" ? "Article" : "More"} →
                         </span>
                       </div>
